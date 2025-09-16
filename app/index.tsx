@@ -3,6 +3,7 @@ import { Header } from "@/components/header";
 import { Link } from "@/components/link";
 import { tokens } from "@/theme/tokens";
 import { categories } from "@/utils/constants/category";
+import { links } from "@/utils/constants/link";
 import { FlatList, StyleSheet } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -10,19 +11,26 @@ export default function HomeScreen() {
     return (
         <SafeAreaView style={styles.container}>
             <Header />
-        <FlatList 
-            data={categories}
-            keyExtractor={({ id }) => id}
-            renderItem={({ item: { name, icon } }) => (
-                <Category name={name} icon={icon} />
-            )}
-            style={styles.categoriesListContainer}
-            contentContainerStyle={styles.categoriesListContent}
-            showsHorizontalScrollIndicator
-            horizontal
-        />
-
-        <Link title="Rocketseat" url="https://www.rocketseat.com.br" onAction={() => console.log("Pressed")}/>
+            <FlatList
+                data={categories}
+                keyExtractor={({ id }) => id}
+                renderItem={({ item: { name, icon } }) => (
+                    <Category name={name} icon={icon} />
+                )}
+                style={styles.categoriesListContainer}
+                contentContainerStyle={styles.categoriesListContent}
+                showsHorizontalScrollIndicator
+                horizontal
+            />
+            <FlatList
+                data={links}
+                style={styles.linksListContainer}
+                contentContainerStyle={styles.linksListContent}
+                keyExtractor={(item) => item.url}
+                renderItem={({ item: { title, url } }) => (
+                    <Link title={title} url={url} />
+                )}
+            />
         </SafeAreaView>
     )
 }
@@ -30,7 +38,6 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        gap: tokens.spacing[24]
     },
     text: {
         fontWeight: "bold",
@@ -39,11 +46,19 @@ const styles = StyleSheet.create({
         color: tokens.colors.gray[100]
     },
     categoriesListContainer: {
-        maxHeight: 48,
+        maxHeight: tokens.spacing[32],
+        borderBottomWidth: 1,
+        borderBottomColor: tokens.colors.gray[900]
     },
     categoriesListContent: {
         flexDirection: "row",
         paddingHorizontal: tokens.spacing[24],
         gap: tokens.spacing[24],
+    },
+    linksListContainer: {
+    },
+    linksListContent: {
+        paddingVertical: tokens.spacing[24],
+
     }
 })
