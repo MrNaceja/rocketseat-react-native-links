@@ -1,3 +1,4 @@
+import { Row } from "@/components/row";
 import { tokens } from "@/theme/tokens";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, Text, type PressableProps } from "react-native";
@@ -12,18 +13,19 @@ export function Category({ name, icon, isSelected = false, ...pressableProps }: 
         "true": tokens.colors.green[300],
         "false": tokens.colors.gray[400]
     }[String(isSelected)]
-    
+
     return (
-        <Pressable style={styles.container} {...pressableProps}>
-            <MaterialIcons name={icon} size={20} color={color}/>
-            <Text style={[styles.text, { color }]}>{name}</Text>
+        <Pressable {...pressableProps}>
+            <Row style={styles.container}>
+                <MaterialIcons name={icon} size={20} color={color} />
+                <Text style={[styles.text, { color }]}>{name}</Text>
+            </Row>
         </Pressable>
     )
 }
 
 const styles = StyleSheet.create({
     container: {
-        flexDirection: "row",
         gap: tokens.spacing[12]
     },
     text: {

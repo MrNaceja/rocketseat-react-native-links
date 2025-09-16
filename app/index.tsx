@@ -1,6 +1,7 @@
 import { Category } from "@/components/category";
 import { Header } from "@/components/header";
 import { Link } from "@/components/link";
+import { LinkDetailsModal } from "@/components/link-details-modal";
 import { tokens } from "@/theme/tokens";
 import { categories } from "@/utils/constants/category";
 import { links } from "@/utils/constants/link";
@@ -31,6 +32,8 @@ export default function HomeScreen() {
                     <Link title={title} url={url} />
                 )}
             />
+
+            <LinkDetailsModal />
         </SafeAreaView>
     )
 }

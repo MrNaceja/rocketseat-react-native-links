@@ -4,7 +4,7 @@ import { Pressable, StyleProp, StyleSheet, ViewStyle, type PressableProps } from
 interface TouchableGhostProps extends PressableProps {
     style?: StyleProp<ViewStyle>
 }
-export function TouchableGhost({ children, style, ...pressableProps }: TouchableGhostProps) {
+export function TouchableGhost({ style, ...pressableProps }: TouchableGhostProps) {
     return (
         <Pressable 
             {...pressableProps} 
@@ -13,16 +13,13 @@ export function TouchableGhost({ children, style, ...pressableProps }: Touchable
                 pressed && styles.pressed,
                 style
             ]}
-        >
-            {children}
-        </Pressable>
+        />
     )
 }
 
 const styles = StyleSheet.create({
     unpressed: {
-        width: 36,
-        height: 36,
+        padding: tokens.spacing[4],
         borderRadius: tokens.spacing[8],
     },
     pressed: {

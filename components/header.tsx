@@ -1,11 +1,12 @@
+import { Row } from "@/components/row";
 import { TouchableGhost } from "@/components/touchable-ghost";
 import { tokens } from "@/theme/tokens";
 import { MaterialIcons } from "@expo/vector-icons";
-import { Image, StyleSheet, View } from "react-native";
+import { Image, StyleSheet } from "react-native";
 
 export function Header() {
     return (
-        <View style={styles.container}>
+        <Row style={styles.container}>
             <Image
                 source={require("@/assets/images/logo.png")}
                 style={styles.logo}
@@ -13,7 +14,7 @@ export function Header() {
             <TouchableGhost>
                 <MaterialIcons name="add" size={36} color={tokens.colors.green[300]}/>
             </TouchableGhost>
-        </View>
+        </Row>
     )
 }
 

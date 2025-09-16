@@ -1,7 +1,9 @@
+import { Column } from "@/components/column";
+import { Row } from "@/components/row";
 import { TouchableGhost } from "@/components/touchable-ghost";
 import { tokens } from "@/theme/tokens";
 import { MaterialIcons } from "@expo/vector-icons";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text } from "react-native";
 
 interface LinkProps {
     title: string,
@@ -10,16 +12,16 @@ interface LinkProps {
 }
 export function Link({ title, url, onAction }: LinkProps) {
     return (
-        <View style={styles.container}>
-            <View style={styles.details}>
+        <Row style={styles.container}>
+            <Column style={styles.details}>
                 <Text numberOfLines={1} style={styles.title}>{title}</Text>
                 <Text numberOfLines={1} style={styles.url}>{url}</Text>
-            </View>
+            </Column>
 
             <TouchableGhost style={styles.moreAction} onPress={onAction}>
                 <MaterialIcons name="more-horiz" color={tokens.colors.gray[100]} size={20} />
             </TouchableGhost>
-        </View>
+        </Row>
     )
 }
 
@@ -27,7 +29,6 @@ const styles = StyleSheet.create({
     container: {
         paddingHorizontal: tokens.spacing[24],
         paddingVertical: tokens.spacing[12],
-        flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center"
     },
