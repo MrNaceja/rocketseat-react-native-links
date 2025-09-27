@@ -4,30 +4,46 @@ import { Column } from "@/components/column";
 import { Input } from "@/components/input";
 import { Row } from "@/components/row";
 import { TouchableGhost } from "@/components/touchable-ghost";
+import { useLinks } from "@/hooks/use-links";
 import { tokens } from "@/theme/tokens";
 import { Category } from "@/utils/constants/category";
 import { MaterialIcons } from "@expo/vector-icons";
-import { Link } from "expo-router";
+import { Link, router } from "expo-router";
 import { useState } from "react";
-import { StyleSheet, Text, ToastAndroid } from "react-native";
+import { Alert, StyleSheet, Text, ToastAndroid } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function CreateScreen() {
     const [category, setCategory] = useState<Category["id"]>()
-    const [name, setName] = useState("")
+    const [title, setTitle] = useState("")
     const [url, setUrl] = useState("")
+    const { mutate: saveLink } = useLinks()
 
-    const handlePressAdd = () => {
+    const handlePressAdd = async () => {
         if ( !category ) {
             ToastAndroid.show("Selecione uma categoria para o link", ToastAndroid.SHORT)
         }
         
-        if ( !name.trim() ) {
-            ToastAndroid.show("Informe um nome para o link", ToastAndroid.SHORT)
+        if ( !title.trim() ) {
+            ToastAndroid.show("Informe um título para o link", ToastAndroid.SHORT)
         }
 
         if ( !url.trim() ) {
             ToastAndroid.show("Informe uma url para o link", ToastAndroid.SHORT)
+        }
+
+        try {
+            await saveLink({
+                id: String(Date.now()),
+                title,
+                url
+            })
+            ToastAndroid.show("Link criado com sucesso!", ToastAndroid.SHORT)
+            router.navigate("/")
+        }
+        catch (e) {
+            Alert.alert("Opss", "Ocorreu um erro ao salvar o link.")
+            console.error(e)
         }
     }
 
@@ -56,13 +72,14 @@ export default function CreateScreen() {
                     </Column>
                     <Column style={styles.fieldGroup}>
                         <Text style={styles.fieldLabel}>
-                            Nome:
+                            Título:
                         </Text>
 
                         <Input 
-                            placeholder="Seu lindo nome" 
-                            value={name}
-                            onChangeText={setName}    
+                            placeholder="O titulo do link..." 
+                            value={title}
+                            onChangeText={setTitle}  
+                            autoCapitalize="words"
                         />
                     </Column>
                     <Column style={styles.fieldGroup}>
@@ -73,7 +90,9 @@ export default function CreateScreen() {
                         <Input 
                             placeholder="https://algumsite.com" 
                             value={url}
-                            onChangeText={setUrl}    
+                            onChangeText={setUrl}  
+                            keyboardType="email-address"  
+                            autoCapitalize="none"
                         />
                     </Column>
 

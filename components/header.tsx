@@ -1,17 +1,24 @@
 import { Row } from "@/components/row";
 import { TouchableGhost } from "@/components/touchable-ghost";
+import { useLinks } from "@/hooks/use-links";
 import { tokens } from "@/theme/tokens";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Link } from "expo-router";
-import { Image, StyleSheet } from "react-native";
+import { Image, Pressable, StyleSheet } from "react-native";
 
 export function Header() {
+    const { clear } = useLinks()
+
     return (
         <Row style={styles.container}>
-            <Image
-                source={require("@/assets/images/logo.png")}
-                style={styles.logo}
-            />
+            <Pressable
+                onPress={clear}
+            >
+                <Image
+                    source={require("@/assets/images/logo.png")}
+                    style={styles.logo}
+                />
+            </Pressable>
             <Link href="/create" asChild>
                 <TouchableGhost>
                     <MaterialIcons name="add" size={36} color={tokens.colors.green[300]} />
