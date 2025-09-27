@@ -6,7 +6,6 @@ import { Row } from "@/components/row";
 import { TouchableGhost } from "@/components/touchable-ghost";
 import { useLinks } from "@/hooks/use-links";
 import { tokens } from "@/theme/tokens";
-import { Category } from "@/utils/constants/category";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Link, router } from "expo-router";
 import { useState } from "react";
@@ -36,7 +35,8 @@ export default function CreateScreen() {
             await saveLink({
                 id: String(Date.now()),
                 title,
-                url
+                url,
+                category
             })
             ToastAndroid.show("Link criado com sucesso!", ToastAndroid.SHORT)
             router.navigate("/")

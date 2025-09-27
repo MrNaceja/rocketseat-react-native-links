@@ -1,11 +1,11 @@
 import { Category } from "@/components/category";
 import { tokens } from "@/theme/tokens";
-import { categories, type Category as CategoryType } from "@/utils/constants/category";
+import { categories } from "@/utils/constants/category";
 import { FlatList, StyleSheet } from "react-native";
 
 interface CategoriesSelectorProps {
-    value?: CategoryType["id"],
-    onChange?: (value?: CategoryType["id"]) => void
+    value?: Category["id"],
+    onChange?: (value?: Category["id"]) => void
 }
 export function CategoriesSelector({ value, onChange }: CategoriesSelectorProps) {
     return (

@@ -28,9 +28,11 @@ const styles = StyleSheet.create({
         width: "100%",
         alignItems: "center",
         justifyContent: "center",
+        paddingHorizontal: tokens.spacing[24]
     },
     message: {
         color: tokens.colors.gray[500],
-        fontSize: 20
+        fontSize: 20,
+        textAlign: "center",
     }
 })

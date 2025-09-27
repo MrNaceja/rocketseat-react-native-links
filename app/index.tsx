@@ -5,7 +5,7 @@ import { Link } from "@/components/link";
 import { LinkDetailsModal } from "@/components/link-details-modal";
 import { useLinks } from "@/hooks/use-links";
 import { tokens } from "@/theme/tokens";
-import { categories, Category } from "@/utils/constants/category";
+import { categories } from "@/utils/constants/category";
 import { useState } from "react";
 import { FlatList, StyleSheet } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -13,6 +13,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function HomeScreen() {
     const [categoryFilter, setCategoryFilter] = useState<Category["id"]|undefined>(categories.at(0)?.id)
     const { links } = useLinks()
+
+    const linksByCategory = links.filter(link => link.category == categoryFilter)
 
     return (
         <SafeAreaView style={styles.container}>
@@ -22,7 +24,7 @@ export default function HomeScreen() {
                 onChange={setCategoryFilter}
             />
             <FlatList
-                data={links}
+                data={linksByCategory}
                 contentContainerStyle={styles.linksListContent}
                 keyExtractor={(item) => item.url}
                 renderItem={({ item: { title, url } }) => (
@@ -30,7 +32,7 @@ export default function HomeScreen() {
                 )}
                 ListEmptyComponent={(
                     <EmptyState 
-                        message="Não há links cadastrados ainda."
+                        message="Não há links cadastrados nesta categoria."
                     />
                 )}
             />

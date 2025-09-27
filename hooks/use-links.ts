@@ -1,5 +1,4 @@
 import { LinksStorage } from "@/storage/links.storage";
-import { Link } from "@/utils/constants/link";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 
