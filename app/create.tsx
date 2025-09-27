@@ -16,23 +16,26 @@ export default function CreateScreen() {
     const [category, setCategory] = useState<Category["id"]>()
     const [title, setTitle] = useState("")
     const [url, setUrl] = useState("")
-    const { mutate: saveLink } = useLinks()
+    const { storeLink } = useLinks()
 
     const handlePressAdd = async () => {
         if ( !category ) {
             ToastAndroid.show("Selecione uma categoria para o link", ToastAndroid.SHORT)
+            return
         }
         
         if ( !title.trim() ) {
             ToastAndroid.show("Informe um título para o link", ToastAndroid.SHORT)
+            return
         }
 
         if ( !url.trim() ) {
             ToastAndroid.show("Informe uma url para o link", ToastAndroid.SHORT)
+            return
         }
 
         try {
-            await saveLink({
+            await storeLink({
                 id: String(Date.now()),
                 title,
                 url,

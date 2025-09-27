@@ -25,7 +25,6 @@ export default function HomeScreen() {
     
     
     const linksByCategory = links.filter(link => link.category == categoryFilter)
-    // const isLinkDetailsModalOpen = !!linkToDetail
 
     return (
         <SafeAreaView style={styles.container}>

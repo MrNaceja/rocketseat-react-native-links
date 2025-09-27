@@ -34,7 +34,8 @@ const styles = StyleSheet.create({
     container: {
         maxHeight: tokens.spacing[32],
         borderBottomWidth: 1,
-        borderBottomColor: tokens.colors.gray[900]
+        borderBottomColor: tokens.colors.gray[900],
+        paddingBottom: tokens.spacing[12]
     },
     innerList: {
         flexDirection: "row",

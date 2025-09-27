@@ -1,18 +1,39 @@
 import { Column } from "@/components/column";
 import { Row } from "@/components/row";
 import { TouchableGhost } from "@/components/touchable-ghost";
+import { useLinks } from "@/hooks/use-links";
 import { tokens } from "@/theme/tokens";
 import { categories } from "@/utils/constants/category";
 import { MaterialIcons } from "@expo/vector-icons";
-import { Modal, ModalProps, Pressable, StyleSheet, Text } from "react-native";
+import { Alert, Modal, Pressable, StyleSheet, Text, ToastAndroid } from "react-native";
 
-interface LinkDetailsModalProps extends ModalProps {
+interface LinkDetailsModalProps {
     onTriggerClose: () => void,
     linkToDetail?: Link
 }
 export function LinkDetailsModal({ onTriggerClose, linkToDetail }: LinkDetailsModalProps) {
+    const { removeLink } = useLinks()
+    const linkCategory = categories.find(category => category.id == linkToDetail?.category)
 
-    const linkCategory = categories.find(cat => cat.id == linkToDetail?.category)
+    const handlePressDelete = () => {
+        if (!linkToDetail) return
+
+        Alert.alert("Ação sem volta", "Tem certeza que deseja remover este link?", [
+            {
+                text: "Sim, prosseguir.",
+                onPress() {
+                    removeLink(linkToDetail.id)
+                    ToastAndroid.show("Link removido com sucesso!", ToastAndroid.SHORT)
+                    onTriggerClose()
+                },
+            },
+            {
+                text: "Não.",
+            }
+        ], {
+            userInterfaceStyle: "dark"
+        })
+    }
 
     return (
         <Modal transparent animationType="slide" visible={!!linkToDetail}>
@@ -31,7 +52,7 @@ export function LinkDetailsModal({ onTriggerClose, linkToDetail }: LinkDetailsMo
                             <Text style={styles.linkUrl}>{linkToDetail?.url}</Text>
                         </Column>
                         <Row style={styles.footer}>
-                            <TouchableGhost>
+                            <TouchableGhost onPress={handlePressDelete}>
                                 <Row style={styles.linkAction}>
                                     <MaterialIcons name="delete" size={20} style={styles.linkActionContent} />
                                     <Text style={styles.linkActionContent}>Deletar</Text>

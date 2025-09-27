@@ -1,4 +1,3 @@
-import { Link } from "@/utils/constants/link"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 
 const LINKS_STORAGE_KEY = "@links-app:links"
@@ -37,6 +36,13 @@ export class LinksStorage {
 
     public static async clear() {
         await this.set([])
+    }
+
+    public static async remove(id: Link["id"]) {
+        const links = await this.get()
+        await this.set([
+            ...links.filter(link => link.id !== id)
+        ])
     }
 
     public static async catch(): Promise<Link[]> {

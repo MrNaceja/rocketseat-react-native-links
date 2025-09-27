@@ -7,12 +7,20 @@ export function useLinks() {
 
     useFocusEffect(useCallback(
         () => { LinksStorage.catch().then(setLinks) },
-        []
+        /**
+         * Tanto quando adicionar quanto quando remover um link, ira buscar novamente...
+         */
+        [links]
     ))
 
-    const mutate = useCallback(async (link: Link) => {
+    const storeLink = useCallback(async (link: Link) => {
         await LinksStorage.store(link)
         setLinks(state => [...state, link])
+    }, [])
+
+    const removeLink = useCallback(async (id: Link["id"]) => {
+        await LinksStorage.remove(id)
+        setLinks(state => [...state.filter(link => link.id !== id)])
     }, [])
 
     const clear = useCallback(async () => {
@@ -21,7 +29,8 @@ export function useLinks() {
 
     return {
         links,
-        mutate,
+        storeLink,
+        removeLink,
         clear
     }
 }
