@@ -7,7 +7,7 @@ import { Modal, StyleSheet, Text } from "react-native";
 
 export function LinkDetailsModal() {
     return (
-        <Modal visible={true} transparent>
+        <Modal visible={false} transparent>
             <Column style={styles.modal}>
                 <Column style={styles.container}>
                     <Row style={styles.header}>

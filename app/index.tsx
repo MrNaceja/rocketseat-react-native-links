@@ -1,27 +1,23 @@
-import { Category } from "@/components/category";
+import { CategoriesSelector } from "@/components/categories-selector";
 import { Header } from "@/components/header";
 import { Link } from "@/components/link";
 import { LinkDetailsModal } from "@/components/link-details-modal";
 import { tokens } from "@/theme/tokens";
-import { categories } from "@/utils/constants/category";
+import { categories, Category } from "@/utils/constants/category";
 import { links } from "@/utils/constants/link";
+import { useState } from "react";
 import { FlatList, StyleSheet } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
+    const [categoryFilter, setCategoryFilter] = useState<Category["id"]|undefined>(categories.at(0)?.id)
+
     return (
         <SafeAreaView style={styles.container}>
             <Header />
-            <FlatList
-                data={categories}
-                keyExtractor={({ id }) => id}
-                renderItem={({ item: { name, icon } }) => (
-                    <Category name={name} icon={icon} />
-                )}
-                style={styles.categoriesListContainer}
-                contentContainerStyle={styles.categoriesListContent}
-                showsHorizontalScrollIndicator
-                horizontal
+            <CategoriesSelector 
+                value={categoryFilter}
+                onChange={setCategoryFilter}
             />
             <FlatList
                 data={links}
@@ -47,16 +43,6 @@ const styles = StyleSheet.create({
         fontSize: 24,
         textAlign: "center",
         color: tokens.colors.gray[100]
-    },
-    categoriesListContainer: {
-        maxHeight: tokens.spacing[32],
-        borderBottomWidth: 1,
-        borderBottomColor: tokens.colors.gray[900]
-    },
-    categoriesListContent: {
-        flexDirection: "row",
-        paddingHorizontal: tokens.spacing[24],
-        gap: tokens.spacing[24],
     },
     linksListContainer: {
     },

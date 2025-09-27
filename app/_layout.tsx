@@ -8,7 +8,8 @@ export default function RootLayout() {
                 headerShown: false,
                 contentStyle: {
                     backgroundColor: tokens.colors.gray[950]
-                }
+                },
+                animation: "ios_from_right",
             }}
         />
     )

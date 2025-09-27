@@ -6,13 +6,13 @@ import { Pressable, StyleSheet, Text, type PressableProps } from "react-native";
 interface CategoryProps extends PressableProps {
     name: string,
     icon: keyof typeof MaterialIcons.glyphMap,
-    isSelected?: boolean
+    isActive?: boolean
 }
-export function Category({ name, icon, isSelected = false, ...pressableProps }: CategoryProps) {
+export function Category({ name, icon, isActive = false, ...pressableProps }: CategoryProps) {
     const color = {
         "true": tokens.colors.green[300],
         "false": tokens.colors.gray[400]
-    }[String(isSelected)]
+    }[String(isActive)]
 
     return (
         <Pressable {...pressableProps}>
