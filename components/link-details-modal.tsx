@@ -2,24 +2,33 @@ import { Column } from "@/components/column";
 import { Row } from "@/components/row";
 import { TouchableGhost } from "@/components/touchable-ghost";
 import { tokens } from "@/theme/tokens";
+import { categories } from "@/utils/constants/category";
 import { MaterialIcons } from "@expo/vector-icons";
-import { Modal, StyleSheet, Text } from "react-native";
+import { Modal, ModalProps, Pressable, StyleSheet, Text } from "react-native";
 
-export function LinkDetailsModal() {
+interface LinkDetailsModalProps extends ModalProps {
+    onTriggerClose: () => void,
+    linkToDetail?: Link
+}
+export function LinkDetailsModal({ onTriggerClose, linkToDetail }: LinkDetailsModalProps) {
+
+    const linkCategory = categories.find(cat => cat.id == linkToDetail?.category)
+
     return (
-        <Modal visible={false} transparent>
+        <Modal transparent animationType="slide" visible={!!linkToDetail}>
             <Column style={styles.modal}>
+                <Pressable onPress={onTriggerClose} style={styles.backdrop} />
                 <Column style={styles.container}>
                     <Row style={styles.header}>
-                        <Text style={styles.title}>Titulo do Link</Text>
-                        <TouchableGhost style={styles.closeAction}>
+                        <Text style={styles.title}>{linkToDetail?.title}</Text>
+                        <TouchableGhost style={styles.closeAction} onPress={onTriggerClose}>
                             <MaterialIcons name="close" size={20} color={tokens.colors.gray[400]} />
                         </TouchableGhost>
                     </Row>
                     <Column style={styles.content}>
                         <Column>
-                            <Text style={styles.linkCategory}>Categoria Link</Text>
-                            <Text style={styles.linkUrl}>https://www.urllink.com.br</Text>
+                            <Text style={styles.linkCategory}>{linkCategory?.name}</Text>
+                            <Text style={styles.linkUrl}>{linkToDetail?.url}</Text>
                         </Column>
                         <Row style={styles.footer}>
                             <TouchableGhost>
@@ -45,7 +54,12 @@ export function LinkDetailsModal() {
 const styles = StyleSheet.create({
     modal: {
         flex: 1,
-        justifyContent: "flex-end"
+        justifyContent: "space-between"
+    },
+    backdrop: {
+        flex: 1,
+        backgroundColor: tokens.colors.gray[950],
+        opacity: 0.8
     },
     container: {
         backgroundColor: tokens.colors.gray[900],

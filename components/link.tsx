@@ -6,16 +6,15 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { StyleSheet, Text } from "react-native";
 
 interface LinkProps {
-    title: string,
-    url: string,
+    link: Link,
     onAction?: () => void
 }
-export function Link({ title, url, onAction }: LinkProps) {
+export function Link({ link, onAction }: LinkProps) {
     return (
         <Row style={styles.container}>
             <Column style={styles.details}>
-                <Text numberOfLines={1} style={styles.title}>{title}</Text>
-                <Text numberOfLines={1} style={styles.url}>{url}</Text>
+                <Text numberOfLines={1} style={styles.title}>{link.title}</Text>
+                <Text numberOfLines={1} style={styles.url}>{link.url}</Text>
             </Column>
 
             <TouchableGhost style={styles.moreAction} onPress={onAction}>
