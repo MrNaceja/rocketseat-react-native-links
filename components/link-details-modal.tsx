@@ -5,7 +5,7 @@ import { useLinks } from "@/hooks/use-links";
 import { tokens } from "@/theme/tokens";
 import { categories } from "@/utils/constants/category";
 import { MaterialIcons } from "@expo/vector-icons";
-import { Alert, Modal, Pressable, StyleSheet, Text, ToastAndroid } from "react-native";
+import { Alert, Linking, Modal, Pressable, StyleSheet, Text, ToastAndroid } from "react-native";
 
 interface LinkDetailsModalProps {
     onTriggerClose: () => void,
@@ -26,6 +26,7 @@ export function LinkDetailsModal({ onTriggerClose, linkToDetail }: LinkDetailsMo
                     ToastAndroid.show("Link removido com sucesso!", ToastAndroid.SHORT)
                     onTriggerClose()
                 },
+                isPreferred: true
             },
             {
                 text: "Não.",
@@ -33,6 +34,18 @@ export function LinkDetailsModal({ onTriggerClose, linkToDetail }: LinkDetailsMo
         ], {
             userInterfaceStyle: "dark"
         })
+    }
+
+    const handlePressOpenLinkUrl = async () => {
+        if (!linkToDetail) return
+
+        try {
+            await Linking.openURL(linkToDetail.url)
+        }
+        catch(e) {
+            Alert.alert("Opss", "Ocorreu um erro ao abrir a url do link.")
+            console.error(e)
+        }
     }
 
     return (
@@ -58,7 +71,7 @@ export function LinkDetailsModal({ onTriggerClose, linkToDetail }: LinkDetailsMo
                                     <Text style={styles.linkActionContent}>Deletar</Text>
                                 </Row>
                             </TouchableGhost>
-                            <TouchableGhost>
+                            <TouchableGhost onPress={handlePressOpenLinkUrl}>
                                 <Row style={styles.linkAction}>
                                     <MaterialIcons name="language" size={20} style={styles.linkActionContentPrimary} />
                                     <Text style={styles.linkActionContentPrimary}>Abrir</Text>
